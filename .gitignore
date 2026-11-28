@@ -18,10 +18,12 @@ env/
 # !ejemplo.wav
 
 # ============================================================
-# Carpeta de voces de referencia (futuro)
+# Carpeta de voces de referencia
 # ============================================================
-voices/
+voices/*.wav
 voice_profiles/
+# El README.txt de la carpeta SÍ se sube
+!voices/README.txt
 
 # ============================================================
 # Modelos descargados (Hugging Face cache)

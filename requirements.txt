@@ -1,0 +1,25 @@
+# Dependencias principales del proyecto
+# Instalación: ver README.md para los pasos completos
+
+# --- Audio ---
+sounddevice==0.5.6
+soundfile==0.14.0
+librosa==0.11.0
+
+# --- Modelos de IA ---
+transformers==5.2.0
+silero-vad==6.2.3
+chatterbox-tts==0.1.7
+sentencepiece==0.2.3
+safetensors==0.5.3
+huggingface_hub==1.33.0
+
+# --- PyTorch con CUDA 12.8 ---
+# Instalar por separado con el comando del README (no con pip install -r directamente)
+# torch==2.11.0+cu128
+# torchaudio==2.11.0+cu128
+
+# --- Utilidades ---
+numpy==1.26.4
+scipy==1.17.1
+gradio==6.8.0

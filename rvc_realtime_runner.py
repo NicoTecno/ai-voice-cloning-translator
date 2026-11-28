@@ -98,6 +98,7 @@ def main():
     callbacks = AudioCallbacks(
         model_path=model_path,
         index_path=index_path if (index_path and os.path.exists(index_path)) else "",
+        embedder_model="contentvec",
         f0_method=args.f0_method,
         f0_up_key=args.pitch,
         index_rate=args.index_rate,

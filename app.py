@@ -650,8 +650,13 @@ def start_rvc(model, index, mic_sel, f0_method, pitch, index_rate, protect, bloc
     if not os.path.exists(RVC_RUNNER):
         return "❌ No se encontró rvc_realtime_runner.py.", gr.update(interactive=True), gr.update(interactive=False)
 
-    mic_idx = parse_device_idx(mic_sel) if mic_sel else 0
-    mon_idx = parse_device_idx(mon_dev_sel) if (mon_enabled and mon_dev_sel) else -1
+    mic_idx = parse_device_idx(mic_sel)
+    if mic_idx is None:
+        mic_idx = -1
+
+    mon_idx = parse_device_idx(mon_dev_sel)
+    if mon_idx is None:
+        mon_idx = -1
 
     cmd = [
         RVC_ENV_PYTHON, RVC_RUNNER,
@@ -666,8 +671,10 @@ def start_rvc(model, index, mic_sel, f0_method, pitch, index_rate, protect, bloc
     ]
     if index and index != "(ninguno)" and os.path.exists(index):
         cmd += ["--index", index]
-    if mon_enabled and mon_idx >= 0:
-        cmd += ["--monitor-enable", "--monitor-dev", str(mon_idx)]
+    if mon_enabled:
+        cmd += ["--monitor-enable"]
+        if mon_idx >= 0:
+            cmd += ["--monitor-dev", str(mon_idx)]
 
     add_rvc_log(f"🚀 Iniciando RVC: modelo={os.path.basename(model)}, pitch={int(pitch)}, f0={f0_method}")
     try:
@@ -1212,7 +1219,6 @@ if __name__ == "__main__":
     demo = build_ui()
     demo.launch(
         server_name="127.0.0.1",
-        server_port=7860,
         inbrowser=True,       # abre el navegador automáticamente
         show_error=True,
     )

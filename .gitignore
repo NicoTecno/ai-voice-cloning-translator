@@ -26,6 +26,20 @@ voice_profiles/
 !voices/README.txt
 
 # ============================================================
+# RVC v2 (motor aislado, datasets y modelos entrenados)
+# ============================================================
+rvc_engine/
+rvc_env/
+rvc_models/*
+!rvc_models/README.txt
+datasets/*
+!datasets/README.txt
+*.index
+
+# Logs de entrenamiento Applio (contienen modelos grandes)
+rvc_engine/logs/
+
+# ============================================================
 # Modelos descargados (Hugging Face cache)
 # ============================================================
 *.pt

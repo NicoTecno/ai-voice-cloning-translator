@@ -1,0 +1,9 @@
+{
+  "mezcla": {
+    "voz_db": 0.0,
+    "inst_db": 0.0,
+    "reverb": 0.0,
+    "reverb_seg": 1.8,
+    "pico_objetivo_db": -1.0
+  }
+}

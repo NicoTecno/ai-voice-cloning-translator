@@ -613,6 +613,12 @@ def list_rvc_models():
     models = []
     for base in ["rvc_models", os.path.join("rvc_engine", "logs")]:
         models += glob.glob(os.path.join(base, "**", "*.pth"), recursive=True)
+        for pth in glob.glob(os.path.join(base, "**", "*.pth"), recursive=True):
+            fname = os.path.basename(pth)
+            # Descartar archivos temporales del discriminador/generador crudos (no son modelos para inferencia)
+            if fname.startswith(("D_", "G_")) and fname[2:3].isdigit():
+                continue
+            models.append(pth)
     return sorted(models) if models else ["(ningún modelo — entrenalo con start_rvc_trainer.bat)"]
 
 def list_rvc_indexes():

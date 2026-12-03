@@ -92,3 +92,13 @@ Thumbs.db
 .env.*
 secrets.py
 config_private.py
+
+# ============================================================
+# Song Covers (venv aislado, modelos de separacion y audios)
+# ============================================================
+song_covers/venv/
+song_covers/models/
+song_covers/input/*
+song_covers/output/*
+!song_covers/input/.gitkeep
+!song_covers/output/.gitkeep
